@@ -1,16 +1,16 @@
-import { twMerge } from "tailwind-merge"
+import Image from "next/image";
+import { twMerge } from "tailwind-merge";
 
 export function TeamCard({
   title,
   className,
   description,
-  image,
-  alt,
+  image, // { src, alt, placeholder?, blurDataURL? } from imageProps()
   subtitle,
 }) {
   return (
     <div className={twMerge("team-member-card h-full text-white", className)}>
-      <img src={image} className="avatar" alt={alt} />
+      {image?.src && <Image {...image} width={160} height={160} sizes="160px" className="avatar" />}
       <div className="py-3 max-sm:py-2 text-center">
         <h3 className="text-xl max-md:text-lg font-bold uppercase">{title}</h3>
         <h4 className="text-base max-md:text-sm font-medium">{subtitle}</h4>

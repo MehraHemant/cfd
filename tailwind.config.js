@@ -15,10 +15,10 @@ module.exports = {
         secondary: '#FF92C9'
       },
       fontFamily: {
-        'rubik-dirt': ['"Rubik Dirt"'],
-        'didact': ['"Didact Gothic"'],
-        'body': ['Montserrat', 'sans'],
-        'sans': ['Montserrat', 'sans']
+        'rubik-dirt': ['var(--font-rubik-dirt)', 'system-ui'],
+        'didact': ['var(--font-didact-gothic)', 'system-ui'],
+        'body': ['var(--font-montserrat)', 'sans-serif'],
+        'sans': ['var(--font-montserrat)', 'sans-serif']
       }
     }
   },

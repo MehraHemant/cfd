@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
-export function Header() {
+export function Header({ logo }) {
   const [isHidden, setIsHidden] = useState(true);
   const [hash, setHash] = useState("");
   const handleNavItemClick = () => {
@@ -35,15 +35,17 @@ export function Header() {
     <header className="sticky top-0 z-50 bg-white/80 drop-shadow-xl backdrop-blur-3xl">
       <div className="relative flex min-h-16 w-full justify-center bg-white">
         <div className="bg-primary w-full"></div>
-        <Image
-        priority
-          width={5000}
-          height={5000}
-          // src="/images/icons/Vistar-PNG.png"
-          src="/images/white.png"
-          className="absolute object-contain top-0 h-16 py-2"
-        alt="logo"
-        />
+        {logo?.src && (
+          <Image
+            loading="eager"
+            width={5000}
+            height={5000}
+            sizes="200px"
+            src={logo.src}
+            className="absolute object-contain top-0 h-16 py-2"
+            alt={logo.alt || "logo"}
+          />
+        )}
       </div>
       <div
         id="header"

@@ -1,11 +1,10 @@
 'use client';
 
-import { teamMembers } from '@/data/teamMembers';
 import { useRef } from 'react';
 import { TeamCard } from './TeamCard';
 import { ArrowLeftCircleIcon, ArrowRightCircleIcon } from '@/icons';
 
-export function TeamCarousel() {
+export function TeamCarousel({ members = [] }) {
   const carouselRef = useRef(null);
   const cardRef = useRef(null);
 
@@ -36,9 +35,9 @@ export function TeamCarousel() {
 
       {/* Carousel */}
       <div ref={carouselRef} className="flex snap-x snap-mandatory overflow-hidden scroll-smooth">
-        {teamMembers.map(({ title, image, alt, subtitle, description }, idx) => (
-          <div key={idx} className="w-1/4 flex-none px-1 max-2xl:w-1/3 max-lg:w-1/2 max-sm:w-full" ref={cardRef}>
-            <TeamCard title={title} image={image} alt={alt} subtitle={subtitle} description={description} />
+        {members.map(({ _id, name, image, role, description }) => (
+          <div key={_id} className="w-1/4 flex-none px-1 max-2xl:w-1/3 max-lg:w-1/2 max-sm:w-full" ref={cardRef}>
+            <TeamCard title={name} image={image} subtitle={role} description={description} />
           </div>
         ))}
       </div>

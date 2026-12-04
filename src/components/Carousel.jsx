@@ -4,8 +4,22 @@ import { ArrowLeftCircleIcon, ArrowRightCircleIcon } from '@/icons';
 import Image from 'next/image';
 import React, { useState, useEffect } from 'react';
 
-export function Carousel({ slides, intervalTime = 7000 }) {
+const SLIDE_CLASS = 'aspect-[5/2] w-full object-cover object-center';
+
+/**
+ * slides: [{ type: 'image' | 'video', src, alt, blurDataURL }]
+ * preloadFirst: set on the page's top banner so its first image starts loading immediately.
+ */
+export function Carousel({ slides = [], intervalTime = 7000, preloadFirst = false }) {
   const [currentIndex, setCurrentIndex] = useState(0);
+  // After the page has loaded, quietly fetch the next slide so changing slides is instant.
+  const [warmNext, setWarmNext] = useState(false);
+  useEffect(() => {
+    const start = () => setWarmNext(true);
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+    return () => window.removeEventListener('load', start);
+  }, []);
 
   const goToNext = () => {
     setCurrentIndex((prevIndex) => (prevIndex === slides.length - 1 ? 0 : prevIndex + 1));
@@ -15,50 +29,53 @@ export function Carousel({ slides, intervalTime = 7000 }) {
     setCurrentIndex((prevIndex) => (prevIndex === 0 ? slides.length - 1 : prevIndex - 1));
   };
 
-  function imageFile(str) {
-    let regex = new RegExp(/[^\s]+(.*?).(jpg|jpeg|png|gif|JPG|JPEG|PNG|GIF|webp|WEBP)$/);
-
-    if (str == null) {
-      return false;
-    }
-    if (regex.test(str) == true) {
-      return true;
-    }
-    return false;
-  }
 
   useEffect(() => {
+    if (slides.length < 2) return;
     const interval = setInterval(() => {
       goToNext();
     }, intervalTime);
     return () => clearInterval(interval);
   }, [currentIndex]);
 
+  if (!slides.length) return null;
+  const slide = slides[currentIndex] ?? slides[0];
+  const next = slides.length > 1 ? slides[(currentIndex + 1) % slides.length] : null;
+
   return (
     <div className="group relative mx-auto w-full">
       <div className="overflow-hidden">
-        {imageFile(slides[currentIndex]) ? (
+        {slide.type === 'image' ? (
           <Image
+            src={slide.src}
+            alt={slide.alt || `Slide ${currentIndex + 1}`}
             width={2000}
-            height={2000}
-            priority
-            src={slides[currentIndex]}
-            alt={`Slide ${currentIndex + 1}`}
-            className="aspect-[5/2] w-full object-cover object-center transition duration-700 ease-in-out"
+            height={800}
+            sizes="100vw"
+            preload={preloadFirst && currentIndex === 0}
+            loading={preloadFirst && currentIndex === 0 ? 'eager' : undefined}
+            fetchPriority={preloadFirst && currentIndex === 0 ? 'high' : undefined}
+            placeholder={slide.blurDataURL ? 'blur' : 'empty'}
+            blurDataURL={slide.blurDataURL}
+            className={SLIDE_CLASS}
           />
         ) : (
           <video
-            key={slides[currentIndex]}
+            key={slide.src}
             width="320"
             height="240"
             autoPlay
             loop
             muted
-            preload="auto"
-            className="aspect-[5/2] w-full object-cover object-center transition duration-700 ease-in-out"
+            playsInline
+            preload="metadata"
+            className={SLIDE_CLASS}
           >
-            <source src={slides[currentIndex]} type="video/mp4" />
+            <source src={slide.src} type="video/mp4" />
           </video>
+        )}
+        {warmNext && next?.type === 'image' && (
+          <Image src={next.src} alt="" aria-hidden width={2000} height={800} sizes="100vw" loading="eager" className="hidden" />
         )}
       </div>
       {/* Previous Button */}
