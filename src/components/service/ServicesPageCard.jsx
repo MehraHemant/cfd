@@ -1,8 +1,9 @@
+import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
 export function ServicePageCard({
-  imgSrc,
-  imgAlt,
+  image, // { src, alt, placeholder?, blurDataURL? } from imageProps()
+  eager = false, // the first card is near the top of the page
   title,
   subtitle,
   description,
@@ -17,7 +18,17 @@ export function ServicePageCard({
       )}
     >
       <div className="max-w-xl w-full p-8 max-lg:p-6">
-        <img src={imgSrc} className="aspect-video w-full object-cover object-top" alt={imgAlt} />
+        {image?.src && (
+          <Image
+            {...image}
+            width={576}
+            height={324}
+            sizes="(max-width: 1024px) 100vw, 576px"
+            loading={eager ? 'eager' : undefined}
+            fetchPriority={eager ? 'high' : undefined}
+            className="aspect-video w-full object-cover object-top"
+          />
+        )}
       </div>
       <div className="col-span-2 w-full text-center">
         <div className="mb-2 flex flex-col items-center gap-2 max-lg:gap-2 max-md:gap-1">
