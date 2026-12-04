@@ -1,19 +1,10 @@
-import { Footer, Header } from '@/components';
-import './globals.css';
+import { fontVariables } from './fonts';
 
-export const metadata = {
-  title: 'Vistaar Media',
-  description: '',
-};
-
+// Root layout shared by the website and the Sanity Studio (/studio).
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body>
-        <Header />
-        {children}
-        <Footer />
-      </body>
+    <html lang="en" className={fontVariables}>
+      <body>{children}</body>
     </html>
   );
 }

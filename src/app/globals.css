@@ -1,7 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Rubik+Dirt&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Lexend+Deca&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Lexend+Deca&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-
+/* Fonts are self-hosted by next/font (see src/app/fonts.js), exposed as CSS variables. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12,11 +9,11 @@
 }
 
 .font-rubik {
-    font-family: "Rubik Dirt", system-ui;
+    font-family: var(--font-rubik-dirt), system-ui;
 }
 
 .font-didact {
-    font-family: "Didact Gothic", system-ui;
+    font-family: var(--font-didact-gothic), system-ui;
 }
 
 .across {
